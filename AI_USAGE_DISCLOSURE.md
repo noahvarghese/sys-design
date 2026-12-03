@@ -1,0 +1,7 @@
+# AI USAGE DISCOLSURE
+
+Here is a log of how and when AI was used for this system design assignment.
+
+## Event log
+
+- [calculate uploads per day](./ai_usage_log/caclulate_uploads_per_day.md)
