@@ -3,6 +3,7 @@
 - upload and store video files
 - what needs to be done after uploading to storage?
 - need to handle large files
+  - max file size allowed will dictate how long a session may need to live
 - gate/authorize upload - PAR?
 - process into lower resolutions for variable streaming quality
 - process into various formats for different devices, apple may have different file format
