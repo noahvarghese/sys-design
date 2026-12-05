@@ -78,9 +78,11 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  A[Find UPLOADED/PROCESSING entries that have not been updated in X minutes] --> B{Does the processed assets manifest exist?}
+  A[Find CREATED/UPLOADED/PROCESSING entries that have not been updated in X minutes] --> B{Does the processed assets manifest exist?}
   B --> |Yes| C["Update record (status PROCESSED)"]
-  B --> |No| D{Max retries reached?}
-  D --> |Yes| E["Update record (status FAILED)"]
-  D --> |No| F["Update attempt count, and queue job"]
+  B --> |No| D{Is entry CREATED and has expired PAR session?}
+  D --> |Yes| E["Update record (status ABANDONED)"]
+  D --> |No| F{Max retries reached?}
+  F --> |Yes| G["Update record (status FAILED)"]
+  F --> |No| H["Queue job"]
 ```
