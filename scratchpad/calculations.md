@@ -17,8 +17,25 @@
 
 ## Peak throughput
 
-- Take throuput, multiply by 2x - 5x
-- 2.778 \* 5 = 13.89 uploads per minute at peak
-- 0.23 uploads per second at peak
+- Take throuput, multiply by 10x
+- 2.778 \* 10 = 27.78 uploads per minute at peak
+- 0.46 uploads per second at peak
 
 ## Video size
+
+- Assume 4k resolution max
+- Assume 4 hours max
+- Assume 60fps max
+- assume size per frame
+  - h.264 0.21 Megabits - 0.42 Megabits
+- 60 \* 4 \* 60 \* 60 \* 0.42 = 45 Gigabytes at largest
+- At max 4000 uploads \* 45 gigabytes = 168 Terabytes a day
+
+## Peak concurrent uploads
+
+- 5G mobile speed is 100Mbps - 400Mbps, assume 100Mbps
+- 100MBps = 12.5 MB/s
+- 42GB / 12.5MB/s = 60 minutes to upload
+- concurrent uploads = arrival rate \* duration
+  - 0.5s \* 60 minutes = 1656 uploads in peak
+- ingest bandwidth = 0.46 \* 42GB = 19.32GB/s
